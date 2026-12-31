@@ -1,3 +1,26 @@
+# urbancensus-editor
+
+A map editor for trees and green areas in towns, by [MapsLab](https://www.mapslab.io/). It is a fork of
+[iD](https://github.com/openstreetmap/iD), the OpenStreetMap editor, and adds:
+
+- **Locked outlines:** cadastre features can be seen and selected, but not moved or changed.
+- **Rules while you draw:** the editor checks each object against the register's rules before it is saved.
+- **Import of points:** CSV and TXT files with BGS2005 coordinates, checked row by row before anything is added.
+
+Our code is in `modules/ugr/`; [UGR.md](UGR.md) explains how it is built, tested and kept in step with iD.
+
+**На български:** Редактор на карти за дървета и зелени площи в населените места, от
+[MapsLab](https://www.mapslab.io/bg/). Изграден е върху [iD](https://github.com/openstreetmap/iD), редактора на
+OpenStreetMap, и добавя:
+
+- **Заключени контури:** обектите от кадастъра се виждат и избират, но не могат да се местят или променят.
+- **Правила, докато чертаете:** редакторът проверява всеки обект по правилата на регистъра, преди да се запише.
+- **Внасяне на точки:** файлове CSV и TXT с координати в БГС2005, проверени ред по ред, преди да се добави каквото и да е.
+
+The original iD README follows · Следва оригиналното описание на iD.
+
+---
+
 # iD - friendly JavaScript editor for [OpenStreetMap](https://www.openstreetmap.org/)
 
 [![build](https://github.com/openstreetmap/iD/workflows/build/badge.svg)](https://github.com/openstreetmap/iD/actions?query=workflow%3A%22build%22)
