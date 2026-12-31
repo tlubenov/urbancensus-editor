@@ -41,7 +41,10 @@ describe('iD.ugr issues on locked features', function () {
 
     // A building whose corners are about 4 degrees off square.
     function addAlmostSquareBuilding(locked) {
-        iD.services.osm = { isDataLoaded: function () { return true; } };   // unsquare_way only checks loaded data
+        iD.services.osm = {
+            isDataLoaded: function () { return true; },   // unsquare_way only checks loaded data
+            on: function () {}   // a map left by an earlier test file (--no-isolate) may still redraw, and its notes layer listens
+        };
         iD.prefs('validate-square-degrees', '5');   // the issues pane's default; unset, the threshold would be 0
         context.perform(
             iD.actionAddEntity(new iD.osmNode({ id: 'n-1', loc: [0, 0] })),

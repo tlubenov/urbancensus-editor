@@ -13,6 +13,13 @@ describe('iD.rendererFeatures', function() {
         features = iD.rendererFeatures(context);
     });
 
+    // ugr: disabled features are saved in the preferences and the hash; test files share both (--no-isolate), so a
+    // feature left disabled here would disable its preset buttons in a later file
+    afterEach(function() {
+        iD.prefs('disabled-features', null);
+        window.location.hash = '#background=none';   // as in spec_helpers.ts
+    });
+
     describe('#keys', function() {
         it('returns feature keys', function() {
             var keys = features.keys();

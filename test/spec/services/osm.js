@@ -52,6 +52,9 @@ describe('iD.serviceOsm', function () {
     });
 
     afterEach(function() {
+        // ugr: a tile that failed to load is retried after 8 s, which would be during a later test file (--no-isolate);
+        // the tests of failing tiles use fake timers, so that their retry is dropped here
+        vi.useRealTimers();
         connection.throttledReloadApiStatus?.cancel();
         fetchMock.reset();
         serverXHR.restore();
@@ -182,6 +185,7 @@ describe('iD.serviceOsm', function () {
         });
 
         it('dispatches change event if 509 Bandwidth Limit Exceeded', async () => {
+            vi.useFakeTimers({ toFake: ['setTimeout'] });   // ugr: see afterEach
             fetchMock.mock(`https://www.openstreetmap.org${path}?bbox=`, {
                 body: 'Bandwidth Limit Exceeded',
                 status: 509,
@@ -198,6 +202,7 @@ describe('iD.serviceOsm', function () {
         });
 
         it('dispatches change event if 429 Too Many Requests', async () => {
+            vi.useFakeTimers({ toFake: ['setTimeout'] });   // ugr: see afterEach
             fetchMock.mock(`https://www.openstreetmap.org${path}?bbox=`, {
                 body: '429 Too Many Requests',
                 status: 429,
